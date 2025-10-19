@@ -1,0 +1,362 @@
+    /* --- CÀI ĐẶT CHUNG --- */
+    body {
+        margin: 0;
+        font-family: 'Charm', cursive;
+        background: linear-gradient(135deg, #23074d, #6f0763d8);
+        color: #4a4a4a;
+        min-height: 100vh;
+        
+        position: relative;
+    }
+
+    /* --- KIỂM SOÁT HIỂN THỊ GIỮA CÁC MÀN HÌNH --- */
+    .visible {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 1s ease-in-out;
+    }
+    .hidden {
+        opacity: 0;
+        visibility: hidden;
+        height: 0;
+        overflow: hidden;
+        transition: opacity 1s ease-in-out, visibility 0s 1s, height 0s 1s;
+    }
+
+    /* --- MÀN HÌNH 1: NHẬP TÊN CHÀO MỪNG --- */
+    #name-gate-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(to right, #41295a, #2F0743);
+        /* z-index: 300; */
+        overflow: hidden;
+    }
+    .gate-content {
+        max-width: 90%;
+    }
+    .gate-title {
+        font-family: 'Dancing Script', cursive;
+        font-size: 3.5em;
+        color: #fce4ec;
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.8), 0 0 10px #f78fb3, 0 0 20px #e04b86;
+        margin: 0 0 15px;
+    }
+    .gate-subtitle {
+        font-size: 1.5em;
+        color: #e1bee7;
+        margin-bottom: 30px;
+    }
+    #gate-form input {
+        width: 300px;
+        max-width: 80%;
+        padding: 15px;
+        border-radius: 10px;
+        font-family: 'Charm', cursive;
+        font-size: 1.2em;
+        text-align: center;
+        margin-bottom: 20px;
+        background-color: rgba(0, 0, 0, 0.3);
+        border: none;
+        /* 🎨 HIỆU ỨNG VIỀN LÓE SÁNG NHƯ CHỮ */
+        box-shadow: 
+            0 0 5px rgba(255, 255, 255, 0.5), /* Lớp sáng trắng mờ */
+            0 0 10px #f78fb3; /* Lớp sáng hồng nhạt */
+        color: #fff;
+        transition: box-shadow 0.3s ease;
+    }
+    #gate-form input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+    }
+    #gate-form button {
+        padding: 12px 30px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-family: 'Charm', cursive;
+        font-size: 1.2em;
+        background-color: #d81b60;
+        color: white;
+        border: none;
+        /* 🎨 HIỆU ỨNG VIỀN LÓE SÁNG NHƯ CHỮ */
+        box-shadow: 
+            0 0 5px rgba(255, 255, 255, 0.5),
+            0 0 10px #f78fb3;
+        transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    }
+
+    #gate-form button:hover {
+        background-color: #880e4f;
+        transform: translateY(-2px);
+        /* 🎨 HIỆU ỨNG KHI HOVER SÁNG RÕ HƠN */
+        box-shadow: 
+            0 0 8px rgba(255, 255, 255, 0.8),
+            0 0 15px #f78fb3,
+            0 0 25px #e04b86;
+    }
+
+    /* --- MÀN HÌNH 2: PHONG BÌ THƯ (Giữ nguyên từ trước) --- */
+    #intro-screen {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex;
+        justify-content: center; align-items: center; background: linear-gradient(to right, #41295a, #2F0743);
+        /* z-index: 200;  */
+        overflow: hidden;
+    }
+    .envelope-wrapper {
+        position: relative; transform: scale(1.2); perspective: 1000px;
+    }
+    .envelope {
+        position: relative; width: 350px; height: 230px;
+    }
+    .envelope-body {
+        position: absolute; bottom: 0; width: 100%; height: 100%; background: #e79bca;
+        border-radius: 0 0 15px 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.3), inset 0 -5px 10px rgba(0,0,0,0.1);
+    }
+    .envelope-body::before {
+        content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        background: #f0a8d4; border-radius: 0 0 15px 15px; transform: perspective(1000px) rotateX(10deg);
+        transform-origin: top; z-index: -1;
+    }
+    .flap {
+        position: absolute; top: 0; width: 100%; height: 120px; background: #d81b60;
+        border-radius: 15px 15px 0 0; transform-origin: top; transition: transform 0.7s ease-in-out;
+        z-index: 10; clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .envelope.open .flap {
+        transform: rotateX(180deg); z-index: 4;
+    }
+    .card {
+        position: absolute; bottom: 0; left: 5%; width: 90%; height: 200px;
+        background: linear-gradient(135deg, #C33764, #41295a); border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.25); padding: 20px; box-sizing: border-box;
+        text-align: center; opacity: 0;
+        transition: transform 0.8s ease-in-out 0.5s, opacity 0.5s ease-in-out 0.5s;
+        z-index: 5; transform: translateY(0); display: flex; flex-direction: column;
+        justify-content: center; align-items: center;
+    }
+    .envelope.open .card {
+        transform: translateY(-160px); opacity: 1;
+    }
+    .card h2 {
+        font-family: 'Dancing Script', cursive; margin: 0 0 10px; font-size: 1.8em;
+        color: #fce4ec; text-shadow: 0 0 5px rgba(255, 255, 255, 0.8), 0 0 10px #f78fb3, 0 0 20px #e04b86;
+    }
+    .card-content-initial {
+        transition: opacity 0.5s ease;
+    }
+    .card p {
+        font-size: 1.1em; margin-bottom: 15px; color: #fce4ec;
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.8), 0 0 10px #f78fb3;
+    }
+    #card-poem {
+        font-size: 1.2em;
+        color: #fce4ec;
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.8), 0 0 10px #f78fb3;
+        line-height: 1.6;
+    }
+
+    #card-poem .word {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(15px);
+        animation: fadeInWord 0.5s forwards;
+    }
+    @keyframes fadeInWord {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    #name-form input {
+        width: calc(100% - 20px); padding: 12px; border-radius: 8px; font-family: 'Charm', cursive;
+        font-size: 1.1em; text-align: center; margin-bottom: 10px; background-color: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3); color: #fff;
+    }
+    #name-form input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+    }
+    #name-form button {
+        padding: 12px 20px; border: none; background-color: #d81b60; color: white;
+        border-radius: 8px; cursor: pointer; font-family: 'Charm', cursive; font-size: 1.1em;
+        transition: background-color 0.3s ease, transform 0.1s ease;
+    }
+    #name-form button:hover {
+        background-color: #880e4f; transform: translateY(-2px);
+    }
+    #confirmation-message {
+        margin-top: 15px; font-family: 'Dancing Script', cursive; color: #a5d6a7;
+        font-size: 1.6em; font-weight: bold; text-shadow: 0 0 5px #a5d6a7;
+    }
+    #above-card-message {
+        position: absolute;
+        /* Căn lề so với cả màn hình */
+        top: 25%;
+        font-family: 'Dancing Script', cursive;
+        font-size: 2.5em;
+        color: #a5d6a7;
+        text-shadow: 0 0 8px #a5d6a7, 0 0 20px #a5d6a7;
+        z-index: 201;
+        opacity: 0;
+        /* Thêm transition để hiệu ứng mờ đi cũng mượt mà */
+        transition: opacity 0.5s ease-in-out;
+        pointer-events: none; /* Đảm bảo nó không chặn click */
+    }
+
+    #name-gate-screen, #intro-screen, #main-content {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        display: flex; justify-content: center; align-items: center;
+        overflow: hidden;
+        background-color: transparent; /* Nền trong suốt để thấy body */
+    }
+    #name-gate-screen { 
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        /* Xóa background gradient ở đây */
+        overflow: hidden;
+    }
+    /* #intro-screen { z-index: 200; } */
+    #main-content { 
+        /* z-index: 100;  */
+        flex-direction: column; justify-content: flex-start; }
+    .gate-content, .envelope-wrapper, .header, .photo-grid, .footer {
+        position: relative;
+        z-index: 2;
+    }
+
+    /* --- HIỆU ỨNG TRÁI TIM RƠI --- */
+    .heart {
+        position: fixed; /* Dùng fixed để nó rơi trên toàn màn hình */
+        top: -10vh; /* Bắt đầu từ phía trên màn hình */
+        pointer-events: none;
+        animation: fallAndFade 10s linear forwards;
+        opacity: 0;
+        z-index: 1; /* Z-index cao để nằm trên nền nhưng dưới nội dung */
+        font-size: 20px; /* Kích thước cơ bản */
+        color: #f78fb3;
+    }
+    .heart::before, .heart::after {
+        content: ""; position: absolute; width: 20px; height: 30px;
+        background-color: #f78fb3; border-radius: 50% 50% 0 0;
+    }
+    .heart::before {
+        left: 10px; transform: rotate(-45deg); transform-origin: 0 100%;
+    }
+    .heart::after {
+        left: 0; transform: rotate(45deg); transform-origin: 100% 100%;
+    }
+    @keyframes fallAndFade {
+        0% {
+            transform: translateY(0) rotateZ(0deg);
+            opacity: 0;
+        }
+        10% {
+            opacity: 0.9;
+        }
+        90% {
+            opacity: 0.9;
+        }
+        100% {
+            transform: translateY(110vh) rotateZ(var(--final-rotation)); /* Rơi xuống dưới màn hình */
+            opacity: 0;
+        }
+    }
+
+    /* --- MÀN HÌNH 3: NỘI DUNG CHÍNH (Giữ nguyên) --- */
+    #main-content {
+        position: relative; width: 100%; min-height: 100vh;
+        display: flex; flex-direction: column;
+    }
+    .header {
+        text-align: center; padding: 40px 20px; z-index: 10; width: 100%;
+        
+    }
+    .header h1 {
+        font-family: 'Dancing Script', cursive; font-size: 3.5em; color: #fce4ec;
+        text-shadow: 0 0 10px rgba(252, 228, 236, 0.7); margin-bottom: 10px;
+    }
+    .header p {
+        font-size: 1.2em; 
+        color: #fce4ec;
+        text-shadow: 0 0 10px rgba(252, 228, 236, 0.7);
+    }
+    .photo-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px; padding: 30px; width: 90%; max-width: 1300px;
+        margin: 30px auto; z-index: 1;
+    }
+    .photo-box {
+        background-color: rgba(255, 255, 255, 0.9); border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1); overflow: hidden;
+        transition: transform 0.4s ease-out, box-shadow 0.4s ease-out; display: flex;
+        flex-direction: column; cursor: pointer; opacity: 0; transform: translateY(20px);
+        animation: fadeInSlideUp 0.8s forwards;
+    }
+    .photo-box:hover {
+        transform: translateY(-20px) scale(1.05);
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0.8), 0 0 20px #f78fb3, 0 0 40px #e04b86, 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .photo-container {
+        width: 100%; height: 320px; overflow: hidden; display: flex;
+        justify-content: center; align-items: center;
+    }
+    .photo-container img {
+        width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .wish-text {
+        padding: 20px; text-align: center; font-family: 'Dancing Script', cursive; font-size: 1.3em;
+        background: linear-gradient(to right, #C33764, #1D2671); color: #fce4ec; min-height: 140px;
+        display: flex; justify-content: center; align-items: center;
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.8), 0 0 10px #f78fb3, 0 0 20px #e04b86;
+        transition: text-shadow 0.3s ease;
+    }
+    .photo-box:hover .wish-text {
+        text-shadow: 0 0 6px rgba(255, 255, 255, 1), 0 0 15px #f78fb3, 0 0 30px #e04b86;
+    }
+    .footer {
+        padding: 20px; text-align: center; font-size: 1em; 
+        color: #fce4ec;
+        text-shadow: 0 0 10px rgba(252, 228, 236, 0.7);
+        margin-top: 40px; z-index: 10; width: 100%;
+    }
+    .music-button {
+        position: fixed; bottom: 20px; right: 20px; background-color: #d81b60; color: white;
+        border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 1.5em;
+        cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.2); z-index: 100;
+        transition: background-color 0.3s ease;
+    }
+    .music-button:hover {
+        background-color: #880e4f;
+    }
+    @keyframes fadeInSlideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive styles */
+    @media (max-width: 768px) {
+        .gate-title { font-size: 2.5em; }
+        .gate-subtitle { font-size: 1.2em; }
+        .header h1 { font-size: 2.5em; }
+        .photo-grid { grid-template-columns: 1fr; }
+        .photo-container { height: 280px; }
+        .envelope-wrapper { transform: scale(0.9); }
+        .envelope { width: 280px; height: 180px; }
+        .flap { height: 100px; }
+        .card { height: 160px; }
+        .envelope.open .card { transform: translateY(-110px); }
+        .card h2 { font-size: 1.5em; }
+        .card p { font-size: 1em; }
+    }
